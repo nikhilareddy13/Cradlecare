@@ -1,0 +1,36 @@
+// Firebase Storage Security Rules for CradleCare App
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Family photos and medical records
+    match /families/{familyId}/{allPaths=**} {
+      allow read, write: if request.auth != null && 
+        (request.auth.uid in firestore.get(/databases/(default)/documents/families/$(familyId)).data.members.keys() ||
+         request.auth.uid == firestore.get(/databases/(default)/documents/families/$(familyId)).data.createdBy);
+    }
+    
+    // Medical records storage
+    match /medical_records/{familyId}/{allPaths=**} {
+      allow read, write: if request.auth != null && 
+        (request.auth.uid in firestore.get(/databases/(default)/documents/families/$(familyId)).data.members.keys() ||
+         request.auth.uid == firestore.get(/databases/(default)/documents/families/$(familyId)).data.createdBy);
+    }
+    
+    // Photos and gallery storage
+    match /photos/{familyId}/{allPaths=**} {
+      allow read, write: if request.auth != null && 
+        (request.auth.uid in firestore.get(/databases/(default)/documents/families/$(familyId)).data.members.keys() ||
+         request.auth.uid == firestore.get(/databases/(default)/documents/families/$(familyId)).data.createdBy);
+    }
+    
+    // User profile pictures
+    match /users/{userId}/{allPaths=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Global storage for authenticated users (fallback)
+    match /{allPaths=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

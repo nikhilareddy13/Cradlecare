@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "254354330473",
+    "project_id": "parentingapp-c29f4",
+    "storage_bucket": "parentingapp-c29f4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:254354330473:android:8d91072d18441a7a6be3f8",
+        "android_client_info": {
+          "package_name": "com.example.parentingapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBz--_lsb4Jtwi2W9UuOqH59y6bO52FPlc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:254354330473:android:0a2d82089e80a68f6be3f8",
+        "android_client_info": {
+          "package_name": "com.nikhila.parentingapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBz--_lsb4Jtwi2W9UuOqH59y6bO52FPlc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

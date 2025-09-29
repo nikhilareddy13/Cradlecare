@@ -1,0 +1,13 @@
+// EMERGENCY FIRESTORE RULES - DEPLOY IMMEDIATELY
+// This allows all authenticated users to access everything
+// Use this temporarily while you fix the main rules
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow all authenticated users to read/write everything
+    match /{document=**} {
+      allow read, write, create, delete: if request.auth != null;
+    }
+  }
+}

@@ -1,0 +1,51 @@
+// Firestore Security Rules for CradleCare App
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users can read/write their own user document
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      // Allow creating user document during profile setup
+      allow create: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Allow reading users collection for email duplicate checking during registration
+    match /users/{document} {
+      allow read: if request.auth == null && 
+        request.query.limit <= 1 && 
+        request.query.where.size() == 1 &&
+        request.query.where[0].field == 'email';
+    }
+    
+    // Family members can access family data using familyCode
+    match /families/{familyId} {
+      allow read, write: if request.auth != null && 
+        (request.auth.uid in resource.data.members.keys() ||
+         request.auth.uid == resource.data.createdBy);
+      
+      // Allow creating new families
+      allow create: if request.auth != null && 
+        request.auth.uid == request.resource.data.createdBy;
+      
+      // Medical records within family
+      match /medical_records/{recordId} {
+        allow read, write: if request.auth != null && 
+          (request.auth.uid in get(/databases/$(database)/documents/families/$(familyId)).data.members.keys() ||
+           request.auth.uid == get(/databases/$(database)/documents/families/$(familyId)).data.createdBy);
+      }
+      
+      // Other subcollections (feeding, sleep, etc.)
+      match /{subcollection}/{docId} {
+        allow read, write: if request.auth != null && 
+          (request.auth.uid in get(/databases/$(database)/documents/families/$(familyId)).data.members.keys() ||
+           request.auth.uid == get(/databases/$(database)/documents/families/$(familyId)).data.createdBy);
+      }
+    }
+    
+    // Allow users to create new families
+    match /families/{familyId} {
+      allow create: if request.auth != null && 
+        request.auth.uid == request.resource.data.createdBy;
+    }
+  }
+}

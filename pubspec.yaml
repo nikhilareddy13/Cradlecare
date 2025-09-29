@@ -1,0 +1,51 @@
+name: cradlecare
+description: "CradleCare - Comprehensive parenting support app for new families."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.8.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  firebase_core: ^2.31.0
+  firebase_auth: ^4.18.0
+  cloud_firestore: ^4.17.0
+  http: ^1.1.0                       # For API calls to ImgBB
+  firebase_app_check: ^0.2.2+7
+  image_picker: ^0.8.7+5
+  url_launcher: ^6.2.5
+  video_player: ^2.5.1              # For video demos of exercises
+  shared_preferences: ^2.1.1         # For local persistence of completed exercises
+  flutter_tts: ^3.7.2                # For audio-guided breathing exercises
+  flutter_local_notifications: 14.1.0
+  fl_chart: ^0.64.0
+  intl: ^0.19.0                      # For date formatting and internationalization
+  audioplayers: ^5.2.1              # For playing calming music during sleep
+  timezone: ^0.9.2                   # For scheduling notifications with timezone support
+  path_provider: ^2.1.1              # For accessing device directories
+  pdf: ^3.10.4                       # For PDF generation
+  permission_handler: ^11.3.1        # For runtime permission handling
+  flutter_svg: ^2.0.10+1             # For SVG image support
+  #flutter_sound: ^9.2.13             # For audio recording
+  # tflite_flutter: ^0.10.4            # For TensorFlow Lite ML inference - Temporarily disabled due to build issues
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/images/
+    - assets/models/
+    - assets/audio/
+    - web/icons/Icon-192.png
+    - web/icons/Icon-512.png
+    - web/icons/Icon-maskable-192.png
+    - web/icons/Icon-maskable-512.png
+    - web/favicon.png
+    - web/manifest.json

@@ -1,0 +1,13 @@
+// EMERGENCY STORAGE RULES - DEPLOY IMMEDIATELY
+// This allows all authenticated users to access everything
+// Use this temporarily while you fix the main rules
+
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Allow all authenticated users to read/write everything
+    match /{allPaths=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
